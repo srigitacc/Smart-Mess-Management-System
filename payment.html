@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment | MessHub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#0b1430;
+    color:white;
+}
+
+/* Layout */
+.wrapper{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+}
+
+/* Left Side */
+.left{
+    background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("rice.jpg") no-repeat center center/cover;
+    display:flex;
+    align-items:flex-end;
+    padding:45px;
+}
+
+.quote-box{
+    max-width:500px;
+}
+
+.quote-box h1{
+    font-size:42px;
+    line-height:1.2;
+    margin-bottom:18px;
+}
+
+.quote-box p{
+    color:#e5e7eb;
+    font-size:16px;
+    line-height:1.7;
+}
+
+/* Right Side */
+.right{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.card{
+    width:100%;
+    max-width:470px;
+    background:#111827;
+    padding:35px;
+    border-radius:24px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.35);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.logo span{
+    color:#E07A3F;
+}
+
+.subtitle{
+    color:#cbd5e1;
+    margin-bottom:28px;
+}
+
+/* Benefits */
+.benefits{
+    margin-bottom:28px;
+}
+
+.item{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    margin-bottom:14px;
+}
+
+.tick{
+    min-width:26px;
+    height:26px;
+    border-radius:50%;
+    background:#E07A3F;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:14px;
+    font-weight:700;
+}
+
+/* Inputs */
+.input-box{
+    margin-bottom:15px;
+}
+
+.input-box input{
+    width:100%;
+    padding:13px 15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#1f2937;
+    color:white;
+}
+
+/* Amount */
+.amount{
+    background:#1f2937;
+    padding:14px;
+    border-radius:12px;
+    margin:18px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.amount strong{
+    color:#E07A3F;
+    font-size:22px;
+}
+
+/* Button */
+.pay-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:#E07A3F;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.pay-btn:hover{
+    transform:translateY(-2px);
+}
+
+.note{
+    text-align:center;
+    color:#94a3b8;
+    font-size:13px;
+    margin-top:14px;
+}
+
+/* Mobile */
+@media(max-width:950px){
+
+.wrapper{
+    grid-template-columns:1fr;
+}
+
+.left{
+    min-height:340px;
+    align-items:flex-end;
+}
+
+.quote-box h1{
+    font-size:32px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- LEFT -->
+    <div class="left">
+
+        <div class="quote-box">
+            <h1>Good Nutrition Builds Great Minds 🍎</h1>
+
+            <p>
+                Healthy meals fuel concentration, improve energy,
+                and help students perform better every day.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+
+        <div class="card">
+
+            <div class="logo">
+                Mess<span>Hub</span> Payment 💳
+            </div>
+
+            <p class="subtitle">
+                Complete your meal payment securely.
+            </p>
+
+            <div class="benefits">
+
+                <div class="item">
+                    <div class="tick">✓</div>
+                    <div>Fresh hygienic meals prepared daily</div>
+                </div>
+
+                <div class="item">
+                    <div class="tick">✓</div>
+                    <div>Balanced nutrition for students</div>
+                </div>
+
+                <div class="item">
+                    <div class="tick">✓</div>
+                    <div>Fast and secure payment process</div>
+                </div>
+
+            </div>
+
+            <div class="input-box">
+               <input type="text" id="studentName" placeholder="Student Name">
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="upiId" placeholder="UPI ID (e.g. name@ybl)">
+            </div>
+
+            <div class="amount">
+                <span>Total Amount</span>
+                <strong>₹<span id="payAmount">0</span></strong>
+            </div>
+
+            <button class="pay-btn" onclick="payNow()">
+                Pay Now 
+            </button>
+
+            <p class="note">
+                100% secure payment gateway
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// 🔓 LOGOUT
+function logout(){
+    localStorage.clear();
+    window.location.href = "login.html";
+}
+
+// ✅ LOAD TOTAL AMOUNT
+window.onload = function(){
+
+    let total = localStorage.getItem("totalAmount");
+
+    console.log("Payment Total:", total); // debug
+
+    if(!total || total === "null"){
+        total = 0;
+    }
+
+    document.getElementById("payAmount").innerText = total;
+};
+
+// 💳 PAYMENT BUTTON
+async function payNow(){
+
+    const name = document.getElementById("studentName").value.trim();
+    const upi = document.getElementById("upiId").value.trim();
+    const total = localStorage.getItem("totalAmount");
+
+    // 🔴 NAME VALIDATION
+    if(name === ""){
+        alert("Please enter your name ❌");
+        return;
+    }
+
+    // 🔴 UPI VALIDATION (REALISTIC)
+    const upiRegex = /^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{3,}$/;
+
+    if(!upiRegex.test(upi)){
+        alert("Invalid UPI ID ❌ (example: name@ybl)");
+        return;
+    }
+
+    // 🔴 AMOUNT CHECK
+    if(!total || total == 0){
+        alert("No items selected ❌");
+        return;
+    }
+
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if(!user){
+        alert("User not logged in ❌");
+        return;
+    }
+
+    // 🟡 UI feedback
+    const btn = document.querySelector(".pay-btn");
+    btn.innerText = "Processing...";
+    btn.disabled = true;
+
+    try{
+
+        const res = await fetch("http://localhost:5000/payment", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: user.email,
+                amount: total,
+                meals: JSON.parse(localStorage.getItem("selectedMeals"))
+            })
+        });
+
+        const data = await res.json();
+
+        if(data.success){
+            alert("Payment Successful ✅");
+
+            localStorage.removeItem("totalAmount");
+            localStorage.removeItem("selectedMeals");
+
+            window.location.href = "menu.html";
+        } else {
+            alert("Payment Failed ❌");
+        }
+
+    } catch(err){
+        console.error(err);
+        alert("Server Error ❌");
+    }
+
+    // 🔁 reset button
+    btn.innerText = "Pay Now 🚀";
+    btn.disabled = false;
+}
+</script>
+</body>
+</html>

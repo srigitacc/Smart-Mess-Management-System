@@ -1,0 +1,191 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+/* Toast Notification */
+.toast {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    color: white;
+
+    padding: 14px 25px;
+    border-radius: 12px;
+    font-size: 15px;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    border-left: 4px solid var(--primary);
+
+    opacity: 0;
+    transition: 0.4s ease;
+    z-index: 999;
+}
+
+/* show */
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+.toast.error {
+    border-left: 4px solid #ff4d4d;
+}
+/* 🎨 Theme Colors */
+:root {
+    --primary: #E07A3F;
+    --primary-dark: #C9652F;
+    --primary-light: #F2A065;
+    --text: #ffffff;
+}
+
+/* 🌆 Background */
+body {
+    height: 100vh;
+    background: url("food.jpg") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🔥 Overlay (food vibe) */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(224, 122, 63, 0.4),
+        rgba(0, 0, 0, 0.6)
+    );
+    backdrop-filter: blur(6px);
+}
+
+/* 📦 Container */
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 380px;
+}
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Highlight "Hub" */
+.logo span {
+    color: var(--primary-light);
+}
+.logo {
+    text-shadow: 0 0 10px rgba(255, 180, 120, 0.6);
+}
+.logo {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+    opacity: 0.9;
+    color: #ffe0c7;
+}
+
+/* 💎 Card */
+.card {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 8px 40px rgba(224, 122, 63, 0.3);
+    text-align: center;
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* 📝 Title */
+.card h2 {
+    margin-bottom: 8px;
+}
+
+/* 📄 Subtitle */
+.subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+    opacity: 0.85;
+}
+
+/* ✏️ Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* Placeholder */
+input::placeholder {
+    color: rgba(255,255,255,0.8);
+}
+
+/* 🔥 Input focus glow */
+input:focus {
+    box-shadow: 0 0 10px var(--primary-light);
+    background: rgba(255,255,255,0.25);
+}
+
+/* 🚀 Button */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* 🔥 Button hover */
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--primary-light);
+}
+
+/* 🔗 Link */
+.link {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.link a {
+    color: var(--primary-light);
+    text-decoration: none;
+}
+
+.link a:hover {
+    text-decoration: underline;
+} 

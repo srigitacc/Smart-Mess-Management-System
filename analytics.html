@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics</title>
+    <link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <div class="card">
+
+        <h1>Analytics</h1>
+
+        <div class="stats">
+
+            <div class="stat-box">
+                <h2 id="students">0</h2>
+                <p>Total Students</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="revenue">₹0</h2>
+                <p>Total Revenue</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="attendance">0%</h2>
+                <p>Attendance</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+async function loadAnalytics() {
+    const res = await fetch("http://localhost:5000/dashboard");
+    const data = await res.json();
+
+    document.getElementById("students").innerText = data.totalStudents;
+    document.getElementById("revenue").innerText = "₹" + data.totalCollection;
+    document.getElementById("attendance").innerText =
+        Math.round(data.attendanceRate) + "%";
+}
+
+loadAnalytics();
+</script>
+
+</body>
+</html>

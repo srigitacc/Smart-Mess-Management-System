@@ -1,0 +1,96 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #E07A3F;
+    --primary-dark: #C9652F;
+    --primary-light: #F2A065;
+    --text: #ffffff;
+}
+
+/* Background */
+body {
+    min-height: 100vh;
+    background: url("food.jpg") no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Overlay */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(224,122,63,0.4),
+        rgba(0,0,0,0.6)
+    );
+    backdrop-filter: blur(6px);
+}
+
+/* Container */
+.container {
+    position: relative;
+    z-index: 2;
+    width: 95%;
+    max-width: 900px;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.12);
+    padding: 35px;
+    border-radius: 20px;
+    backdrop-filter: blur(18px);
+    color: var(--text);
+    box-shadow: 0 8px 40px rgba(224,122,63,0.3);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Title */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Header */
+th {
+    padding: 14px;
+    background: rgba(255,255,255,0.2);
+}
+
+/* Cells */
+td {
+    padding: 14px;
+    text-align: center;
+}
+
+/* Alternate rows */
+tr:nth-child(even) {
+    background: rgba(255,255,255,0.08);
+}
+
+/* Status styling */
+.paid {
+    color: #90ee90;
+    font-weight: bold;
+}
+
+.pending {
+    color: #ffd580;
+    font-weight: bold;
+}

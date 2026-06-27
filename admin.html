@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="dashboard-container">
+    <div class="dashboard-card">
+
+        <h1 class="title">Admin Dashboard</h1>
+        <p id="welcomeText"></p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h2 id="totalStudents">0</h2>
+                <p>Total Students</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="totalCollection">₹0</h2>
+                <p>Total Collection</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="pendingDues">0</h2>
+                <p>Pending Dues</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="attendanceRate">0%</h2>
+                <p>Attendance Rate</p>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button onclick="goTo('students.html')">Manage Students</button>
+            <button onclick="goTo('payments.html')">View Payments</button>
+            <button onclick="goTo('analytics.html')">Analytics</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+
+// ✅ FIX: proper check
+if (!user || user.role !== "admin") {
+    alert("Access Denied");
+    window.location.href = "login.html";
+}
+
+// Welcome text
+document.getElementById("welcomeText").innerText = "Welcome, " + user.name;
+
+async function loadDashboard() {
+    const res = await fetch("http://localhost:5000/dashboard");
+    const data = await res.json();
+
+    document.getElementById("totalStudents").innerText = data.totalStudents;
+    document.getElementById("totalCollection").innerText = "₹" + data.totalCollection;
+    document.getElementById("pendingDues").innerText = data.pendingDues;
+    document.getElementById("attendanceRate").innerText = Math.round(data.attendanceRate) + "%";
+}
+
+function goTo(page) {
+    window.location.href = page;
+}
+
+function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+}
+
+loadDashboard();
+</script>
+
+</body>
+</html>

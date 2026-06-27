@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MessHub Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="student.css">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🍛 MessHub</h2>
+
+        <ul>
+            <li class="active">Dashboard</li>
+            <li onclick="goMenu()">Menu</li>
+            <li>Orders</li>
+            <!-- ✅ FIX: Profile navigation -->
+            <li onclick="goProfile()">Profile</li>
+            <li onclick="logout()">Logout</li>
+        </ul>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h2>Dashboard 📊</h2>
+            <input type="text" placeholder="Search meals...">
+        </div>
+
+        <!-- TOP CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <h4>Total Spend</h4>
+                <h2>₹<span id="totalSpend">1200</span></h2>
+            </div>
+
+            <div class="card">
+                <h4>Meals Taken</h4>
+                <h2>25</h2>
+            </div>
+
+            <div class="card">
+                <h4>Calories</h4>
+                <h2>1800 kcal</h2>
+            </div>
+
+            <div class="card">
+                <h4>Avg Cost</h4>
+                <h2>₹48</h2>
+            </div>
+
+        </div>
+
+        <!-- GRAPHS -->
+        <div class="graphs">
+
+            <!-- Spending Graph -->
+            <div class="card">
+                <h3>Spending Trend</h3>
+                <canvas id="lineChart"></canvas>
+            </div>
+
+            <!-- Calories Graph -->
+            <div class="card">
+                <h3>Calorie Intake</h3>
+                <canvas id="pieChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// ✅ FIX: PROTECT PAGE (NO ACCESS DENIED BUG)
+const role = localStorage.getItem("role");
+
+if (!role || role !== "student") {
+    alert("Access Denied");
+    window.location.href = "login.html";
+}
+
+
+// ✅ FIX: NAVIGATION
+function goMenu() {
+    window.location.href = "menu.html";
+}
+
+function goProfile() {
+    window.location.href = "profile.html";
+}
+
+function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+}
+
+
+/* 📈 LINE GRAPH */
+new Chart(document.getElementById("lineChart"), {
+    type: "line",
+    data: {
+        labels: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+        datasets: [{
+            label: "Spending ₹",
+            data: [100,200,150,300,250,400,350],
+            borderColor: "#E07A3F",
+            backgroundColor: "rgba(224,122,63,0.20)",
+            fill: true,
+            tension: 0.4,
+            pointRadius: 4
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: { color: "white" }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: "white" },
+                grid: { color: "rgba(255,255,255,0.05)" }
+            },
+            y: {
+                ticks: { color: "white" },
+                grid: { color: "rgba(255,255,255,0.05)" }
+            }
+        }
+    }
+});
+
+
+/* 🍩 DONUT GRAPH */
+new Chart(document.getElementById("pieChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["Carbs","Protein","Fats"],
+        datasets: [{
+            data: [50,30,20],
+            backgroundColor: ["#E07A3F","#4ade80","#60a5fa"],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: { color: "white" }
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>

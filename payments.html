@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payments</title>
+    <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <div class="card">
+
+        <h1>Payments</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="paymentTable"></tbody>
+        </table>
+
+    </div>
+</div>
+
+<script>
+async function loadPayments() {
+    const res = await fetch("http://localhost:5000/payments");
+    const data = await res.json();
+
+    document.getElementById("paymentTable").innerHTML =
+        data.map(p => `
+        <tr>
+            <td>${p.name}</td>
+            <td>₹${p.amount}</td>
+            <td class="${p.payment_status}">${p.payment_status}</td>
+        </tr>
+    `).join("");
+}
+
+loadPayments();
+</script>
+
+</body>
+</html>

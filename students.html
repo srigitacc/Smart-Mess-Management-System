@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <div class="card">
+
+        <h1>Students</h1>
+
+        <div class="form">
+            <input id="name" placeholder="Enter Name" required>
+            <input id="email" type="email" placeholder="Enter IIITA Email" required>
+            <input id="password" type="password" placeholder="Enter Password" required>
+            <button onclick="addStudent()">Add</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+        </table>
+
+    </div>
+</div>
+
+<script>
+async function loadStudents() {
+    const res = await fetch("http://localhost:5000/students");
+    const data = await res.json();
+
+    document.getElementById("studentTable").innerHTML =
+        data.map(s => `
+        <tr>
+            <td>${s.name}</td>
+            <td>${s.email}</td>
+            <td>
+                <button class="delete" onclick="deleteStudent(${s.id})">Delete</button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+async function addStudent() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    // ✅ IIITA email validation
+    const iiitaEmailPattern = /^[a-zA-Z0-9._%+-]+@iiita\.ac\.in$/;
+
+    if (!name || !email || !password) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    if (!iiitaEmailPattern.test(email)) {
+        alert("Email must be in format: yourname@iiita.ac.in");
+        return;
+    }
+
+    if (password.length < 4) {
+        alert("Password must be at least 4 characters");
+        return;
+    }
+
+    await fetch("http://localhost:5000/students", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ name, email, password })
+    });
+
+    // Clear inputs
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("password").value = "";
+
+    loadStudents();
+}
+
+async function deleteStudent(id) {
+    if (!confirm("Delete student?")) return;
+
+    await fetch(`http://localhost:5000/students/${id}`, {
+        method: "DELETE"
+    });
+
+    loadStudents();
+}
+
+loadStudents();
+</script>
+
+</body>
+</html>

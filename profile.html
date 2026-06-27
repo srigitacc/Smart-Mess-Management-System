@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile | MessHub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:
+    linear-gradient(rgba(11,20,48,0.75), rgba(11,20,48,0.75)),
+    url("food.jpg") no-repeat center center/cover;
+    min-height:100vh;
+    color:white;
+}
+
+.dashboard{
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar{
+    width:230px;
+    background:#111827;
+    padding:25px 18px;
+}
+
+.sidebar h2{
+    margin-bottom:35px;
+    font-size:22px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    padding:14px 16px;
+    margin-bottom:12px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.sidebar li:hover,
+.sidebar .active{
+    background:#E07A3F;
+}
+
+.main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.profile-card{
+    width:100%;
+    max-width:430px;
+    background:rgba(17,24,39,0.92);
+    border-radius:22px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.35);
+}
+
+.profile-wrap{
+    position:relative;
+    width:140px;
+    margin:auto;
+}
+
+.profile-pic{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #E07A3F;
+}
+
+.edit-btn{
+    position:absolute;
+    bottom:5px;
+    right:0;
+    background:#E07A3F;
+    color:white;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    font-size:18px;
+}
+
+#fileInput{
+    display:none;
+}
+
+.profile-card h1{
+    margin-top:22px;
+    font-size:28px;
+}
+
+.profile-card p{
+    color:#cbd5e1;
+    margin:8px 0 25px;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#E07A3F;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.btn:hover{
+    opacity:0.9;
+}
+
+@media(max-width:900px){
+.sidebar{
+    display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+        <h2>🍛 MessHub</h2>
+
+        <ul>
+            <li onclick="location.href='dashboard.html'">Dashboard</li>
+            <li onclick="location.href='menu.html'">Menu</li>
+            <li>Orders</li>
+            <li class="active">Profile</li>
+            <li onclick="logout()">Logout</li>
+        </ul>
+    </div>
+
+    <div class="main">
+
+        <div class="profile-card">
+
+            <div class="profile-wrap">
+                <img src="profile.jpg" id="profileImage" class="profile-pic">
+
+                <label for="fileInput" class="edit-btn">✎</label>
+
+                <input type="file" id="fileInput" accept="image/*">
+            </div>
+
+            <h1 id="studentName">Student Name</h1>
+            <p>IIITA Student</p>
+
+            <button class="btn" onclick="goPay()">
+                Proceed to Payment 💳
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function logout(){
+    localStorage.clear();
+    window.location.href = "login.html";
+}
+
+/* Load Name */
+const savedName = localStorage.getItem("studentName");
+
+if(savedName){
+document.getElementById("studentName").innerText = savedName;
+}
+
+/* Change Photo */
+document.getElementById("fileInput").addEventListener("change", function(){
+
+const file = this.files[0];
+
+if(file){
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+
+    const base64Image = e.target.result;
+
+    document.getElementById("profileImage").src = base64Image;
+
+    // keep your existing logic
+    localStorage.setItem("profilePic", base64Image);
+
+    // ✅ FIX START (ONLY CHANGE)
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    console.log("USER:", user); // debug
+
+    if (!user || !user.email) {
+        console.error("User not found in localStorage");
+        return;
+    }
+
+    fetch("http://localhost:5000/updateProfile", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            email: user.email.trim().toLowerCase(),  // 🔥 FIX
+            profilePic: base64Image
+        })
+    })
+    .then(res => res.json())
+    .then(data => console.log("Profile saved:", data))
+    .catch(err => console.error("Profile DB save error", err));
+    // ✅ FIX END
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+
+// 🔥 LOAD IMAGE FROM DATABASE
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (user && user.email) {
+
+    fetch(`http://localhost:5000/getProfilePic?email=${user.email}`)
+        .then(res => res.json())
+        .then(data => {
+
+            if (data.success && data.profilePic) {
+                document.getElementById("profileImage").src = data.profilePic;
+            }
+
+        })
+        .catch(err => console.error("Error loading profile pic", err));
+
+}
+
+
+
+/* Payment Verification */
+
+async function goPay(){
+
+const email = prompt("Enter Student Email");
+if(!email) return;
+
+const password = prompt("Enter Password");
+if(!password) return;
+
+try{
+
+const res = await fetch("http://localhost:5000/login",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+email: email.trim(),
+password: password.trim()
+})
+});
+
+const data = await res.json();
+
+if(data.success){
+
+alert("Verification Successful ✅");
+window.location.href="payment.html";
+
+}else{
+
+alert("Invalid Credentials ❌");
+
+}
+
+}catch(error){
+
+alert("Server Error");
+
+}
+
+}
+</script>
+
+</body>
+</html>
